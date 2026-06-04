@@ -1,0 +1,63 @@
+<h2>Website Policies</h2>
+
+  <div class="policy-text">
+    <p><strong>Last Updated:</strong> 23rd November 2025</p>
+    <br>
+    <h3>1. Terms and Conditions</h3>
+    <br>
+    <p>
+      By using this website, you agree to follow all terms stated here. All content –
+      including text, images, layout, and design – is for personal, non-commercial use only
+      and may not be copied or reused without permission. While we aim to keep all
+      information accurate and up to date, we do not guarantee that everything is free
+      from errors. Your use of the site is at your own risk.
+    </p>
+    <br>
+    <p>
+      This website may contain external links or embedded resources (such as Google Maps
+      or Bristol Open Data). We are not responsible for the content, accuracy, or
+      policies of any third-party websites. We may update these Terms at any time;
+      continued use of the site means you accept the updated terms.
+    </p>
+    <br>
+    <h3>2. Privacy Policy</h3>
+    <br>
+    <p>
+      We respect your privacy. Any personal information you provide – such as your name,
+      email, or form submissions – is used only to respond to your queries or improve the
+      website. We do not sell, share, or transfer your data to third parties unless
+      required by law. By using this website, you consent to the basic data handling
+      described here.
+    </p>
+    <br>
+    <h3>3. Cookies Policy</h3>
+    <br>
+    <p>
+      This website may use cookies to enhance your browsing experience, remember
+      preferences, or analyse simple usage data. Cookies do not collect personally
+      identifiable information. You may disable cookies anytime through your browser
+      settings. By continuing to use this website, you agree to our use of cookies.
+    </p>
+    <br>
+    <h3>4. Contact</h3>
+    <br>
+    <p>
+      If you have any questions regarding policies, please contact us at:
+      <a href="mailto:md3.azim@live.uwe.ac.uk">md3.azim@live.uwe.ac.uk</a>
+    </p>
+  </div>
+
+---------------------------------------------------------------------------------------------------------------
+
+<h2>Contact Us</h2>
+
+  <div class="contact-content">
+    <img src="images/Contact-Us.JPG" alt="Contact Icons" class="contact-img">
+
+    <p><strong>Name:</strong> Md Azim</p>
+    <p><strong>WhatsApp:</strong> +447300XXXXXX</p>
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:md3.azim@live.uwe.ac.uk">md3.azim@live.uwe.ac.uk</a>
+    </p>
+  </div>

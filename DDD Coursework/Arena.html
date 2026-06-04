@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bristol Sports Arenas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- External CSS file -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-text">Bristol Sports Arenas</div>
+
+<form class="search-wrapper" onsubmit="event.preventDefault(); handleSearch();">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search & find sports facilities..."
+    aria-label="Search"
+  />
+  <span class="search-icon" onclick="handleSearch()">🔍</span>
+</form>
+
+  </header>
+
+  <!-- MAIN -->
+  <div class="layout">
+    <!-- LEFT NAV -->
+    <aside class="sidebar">
+      <nav class="nav-buttons">
+        <a href="#" class="nav-link" onclick="showFacilities(); return false;">Facilities</a>
+        <a href="#" class="nav-link" onclick="showMapView(); return false;">Map View</a>
+        <a href="#" class="nav-link" onclick="showLogin(); return false;">Your Profile</a>
+        <a href="#" class="nav-link" onclick="showBookingList(); return false;">Booking List</a>
+      </nav>
+    </aside>
+
+    <!-- RIGHT CONTENT: SEARCH RESULTS + SECTIONS -->
+    <main class="content">
+
+      <!-- All Activities -->
+<section class="hero-section content-section" id="indoor">
+  <div class="hero-overlay">
+    <h2>
+      Welcome to the Bristol Sports Arenas Integrated Platform. Your one stop hub for
+      discovering sports facilities across the city. Are you looking for gym,
+      swimming pool, any indoor or outdoor sport? Our smart search tool helps
+      you to get started.
+    </h2>
+
+    <p class="hero-subtitle">
+      Find the perfect place to stay active in Bristol!
+    </p>
+
+    <div class="hero-links">
+      <a href="#" onclick="showContact(); return false;">Contact Us</a>
+      <a href="#" onclick="showTerms(); return false;">Terms and Conditions</a>
+    </div>
+  </div>
+</section>
+
+      <!-- TERMS / PRIVACY / COOKIES SECTION -->
+<section class="photo-section content-section" id="terms-section">
+  <h2>Website Policies</h2>
+
+  <div class="policy-text">
+    <p><strong>Last Updated:</strong> 23rd November 2025</p>
+    <br>
+    <h3>1. Terms and Conditions</h3>
+    <br>
+    <p>
+      By using this website, you agree to follow all terms stated here. All content –
+      including text, images, layout, and design – is for personal, non-commercial use only
+      and may not be copied or reused without permission. While we aim to keep all
+      information accurate and up to date, we do not guarantee that everything is free
+      from errors. Your use of the site is at your own risk.
+    </p>
+    <br>
+    <p>
+      This website may contain external links or embedded resources (such as Google Maps
+      or Bristol Open Data). We are not responsible for the content, accuracy, or
+      policies of any third-party websites. We may update these Terms at any time;
+      continued use of the site means you accept the updated terms.
+    </p>
+    <br>
+    <h3>2. Privacy Policy</h3>
+    <br>
+    <p>
+      We respect your privacy. Any personal information you provide – such as your name,
+      email, or form submissions – is used only to respond to your queries or improve the
+      website. We do not sell, share, or transfer your data to third parties unless
+      required by law. By using this website, you consent to the basic data handling
+      described here.
+    </p>
+    <br>
+    <h3>3. Cookies Policy</h3>
+    <br>
+    <p>
+      This website may use cookies to enhance your browsing experience, remember
+      preferences, or analyse simple usage data. Cookies do not collect personally
+      identifiable information. You may disable cookies anytime through your browser
+      settings. By continuing to use this website, you agree to our use of cookies.
+    </p>
+    <br>
+    <h3>4. Contact</h3>
+    <br>
+    <p>
+      If you have any questions regarding policies, please contact us at:
+      <a href="mailto:md3.azim@live.uwe.ac.uk">md3.azim@live.uwe.ac.uk</a>
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+</section>
+      <!-- CONTACT SECTION -->
+<section class="photo-section content-section" id="contact-section">
+  <h2>Contact Us</h2>
+
+  <div class="contact-content">
+    <img src="images/Contact-Us.JPG" alt="Contact Icons" class="contact-img">
+
+    <p><strong>Name:</strong> Md Azim</p>
+    <p><strong>WhatsApp:</strong> +447300XXXXXX</p>
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:md3.azim@live.uwe.ac.uk">md3.azim@live.uwe.ac.uk</a>
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+</section>
+
+      <!-- SEARCH RESULTS AREA (main grey block area) -->
+<section class="photo-section content-section" id="search-results" style="display:none;">
+  <div id="resultsContainer" class="search-results"></div>
+
+  <!-- BACK BUTTON FOR SEARCH RESULTS -->
+  <button class="back-btn" onclick="clearSearchAndReturn()">Back to Main Page</button>
+</section>
+
+<!-- FACILITIES SECTION (Hidden by default) -->
+<section class="photo-section content-section facilities-section" id="facilities-section">
+
+  <!-- Heading stays OUTSIDE the card -->
+  <h2>Sports Categories You Can Search</h2>
+
+  <!-- This is the rounded card that holds ONLY the list -->
+  <div class="facilities-wrapper">
+    <ul class="facilities-list">
+      <li>Athletics</li>
+      <li>Artificial Grass Pitch</li>
+      <li>Cricket</li>
+      <li>Cycling</li>
+      <li>Football</li>
+      <li>Golf</li>
+      <li>Grass Pitches</li>
+      <li>Gymnastics</li>
+      <li>Health and Fitness Gym</li>
+      <li>Indoor Bowls</li>
+      <li>Indoor Tennis Center</li>
+      <li>Outdoor Tennis Courts</li>
+      <li>Sports Hall</li>
+      <li>Squash Courts</li>
+      <li>Swimming Pool</li>
+    </ul>
+  </div>
+
+  <!-- Back button also OUTSIDE the card -->
+  <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+</section>
+
+            <!-- MAP VIEW SECTION (Hidden by default) -->
+      <section class="photo-section content-section" id="map-view">
+        <h2>Map of Sports Facilities in Bristol</h2>
+
+        <div class="map-container">
+          <iframe
+            src="https://opendata.bristol.gov.uk/datasets/ad7e2cc68175416cb39a87ca5d866338_28/explore"
+            width="100%"
+            height="450"
+            style="border:0;"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <!-- Optional: Back button -->
+        <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+      </section>
+
+      <!-- LOGIN SECTION -->
+<section class="photo-section content-section login-section" id="login-section">
+  <div class="login-card">
+    <p class="login-kicker">Start your journey</p>
+    <h2 class="login-title">Sign in to Bristol Sports Arenas</h2>
+
+    <form class="login-form" onsubmit="event.preventDefault(); alert('Prototype only – no real login yet.');">
+      <label class="login-label" for="login-email">E-mail</label>
+      <input
+        type="email"
+        id="login-email"
+        class="login-input"
+        placeholder="example@email.com"
+        required
+      />
+
+      <label class="login-label" for="login-password">Password</label>
+      <input
+        type="password"
+        id="login-password"
+        class="login-input"
+        placeholder="••••••••"
+        required
+      />
+
+      <button type="submit" class="login-primary-btn">Sign In</button>
+    </form>
+
+    <p class="login-or">or sign in with</p>
+
+    <div class="login-social-row">
+      <button type="button" class="login-social-btn">f</button>
+      <button type="button" class="login-social-btn">G</button>
+      <button type="button" class="login-social-btn"></button>
+    </div>
+
+    <p class="login-footer-text">
+      Don’t have an account?
+      <a href="#">Sign up</a>
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+</section>
+
+<!-- BOOKING LIST SECTION -->
+<section class="photo-section content-section booking-section" id="booking-section">
+  <div class="booking-wrapper">
+    <h2>Your Booking List</h2>
+    <p class="booking-subtitle">
+      View your upcoming and recent bookings for sports facilities in Bristol.
+    </p>
+
+    <div class="booking-filters">
+      <button class="booking-filter-btn booking-filter-btn--active">Upcoming</button>
+      <button class="booking-filter-btn">Past</button>
+      <button class="booking-filter-btn">Cancelled</button>
+    </div>
+
+    <div class="booking-table-wrapper">
+      <table class="booking-table">
+        <thead>
+          <tr>
+            <th>Date and Time</th>
+            <th>Facility Name</th>
+            <th>Activity</th>
+            <th>Status</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Demo rows – you can change these to match your data -->
+          <tr>
+            <td>Sat 13 Dec 2025, 18:00 – 19:30</td>
+            <td>Brislington Football Club</td>
+            <td>Football</td>
+            <td><span class="status-pill status-pill--confirmed">Confirmed</span></td>
+            <td>BRIS-10482</td>
+          </tr>
+          <tr>
+            <td>Sun 14 Dec 2025, 10:30 – 11:30</td>
+            <td>Hengrove Park Leisure Centre</td>
+            <td>Swimming</td>
+            <td><span class="status-pill status-pill--completed">Confirmed</span></td>
+            <td>BRIS-10367</td>
+          </tr>
+          <tr>
+            <td>Tue 16 Dec 2025, 19:00 – 20:00</td>
+            <td>Puregym (Bristol Union Gate)</td>
+            <td>Gym</td>
+            <td><span class="status-pill status-pill--pending">Pending</span></td>
+            <td>BRIS-10509</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="showMainPage()">Back to Main Page</button>
+</section>
+
+    </main>
+  </div>
+  <!-- Search logic -->
+  <!-- Load facilities data (generated from CSV) -->
+  <script src="facilitiesData.js"></script>
+
+  <!-- Search logic moved to separate file -->
+  <script src="search.js"></script>
+
+  <!-- Show / hide main page vs facilities view -->
+
+<script>
+  // Get all main content sections once
+  const sections = document.querySelectorAll(".content-section");
+
+  // Helper: show only one section at a time
+  function showOnlySection(id, displayType = "block") {
+    sections.forEach((section) => {
+      if (section.id === id) {
+        section.style.display = displayType;
+      } else {
+        section.style.display = "none";
+      }
+    });
+  }
+
+  // ---------- MAIN PAGE (HERO) ----------
+
+  function showMainPage() {
+    sections.forEach((section) => {
+      if (section.id === "indoor") {
+        // keep hero as a flex container so it stays centered
+        section.style.display = "flex";
+        section.style.alignItems = "center";
+        section.style.justifyContent = "center";
+      } else {
+        section.style.display = "none";
+      }
+    });
+  }
+
+  // ---------- LEFT NAV BUTTONS ----------
+
+  function showFacilities() {
+    showOnlySection("facilities-section", "flex");
+  }
+
+  function showMapView() {
+    showOnlySection("map-view", "block");
+  }
+
+  function showLogin() {
+    showOnlySection("login-section", "flex");
+  }
+
+  function showBookingList() {
+    showOnlySection("booking-section", "block");
+  }
+
+  function showTerms() {
+    showOnlySection("terms-section", "block");
+  }
+
+  function showContact() {
+    showOnlySection("contact-section", "block");
+  }
+
+  // ---------- SEARCH ----------
+
+  function handleSearch() {
+    const query = document.getElementById("searchInput").value.trim();
+
+    // If search box is empty, just go back to main page
+    if (!query) {
+      clearSearchAndReturn();
+      return;
+    }
+
+    // Show only the search results section
+    showOnlySection("search-results", "block");
+
+    // Run your existing search logic from search.js
+    if (typeof filterTable === "function") {
+      filterTable();
+    }
+  }
+
+  // Clear search + go back to centered hero
+  function clearSearchAndReturn() {
+    // Clear text in the search box
+    document.getElementById("searchInput").value = "";
+
+    // Clear results content (optional, but tidy)
+    const resultsContainer = document.getElementById("resultsContainer");
+    if (resultsContainer) {
+      resultsContainer.innerHTML = "";
+    }
+
+    // Hide the search-results section
+    const searchSection = document.getElementById("search-results");
+    if (searchSection) {
+      searchSection.style.display = "none";
+    }
+
+    // Show the hero section, centered
+    showMainPage();
+  }
+
+  // Set initial state when the page loads
+  showMainPage();
+</script>
+
+</body>
+</html>
